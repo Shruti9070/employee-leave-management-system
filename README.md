@@ -17,11 +17,6 @@ A complete, industry-ready Employee Leave Management System built with Core PHP 
 - **Profile Management**: Update personal and professional information
 - **Password Management**: Secure password change functionality
 
-### Manager Features
-- **Request Approval**: Approve or reject employee leave requests
-- **Team Monitoring**: View team members' leave history and balances
-- **Decision Tracking**: Add remarks while approving/rejecting requests
-
 ### Administrator Features
 - **User Management**: Create, edit, and manage employee accounts and roles
 - **Leave Type Configuration**: Create and manage various leave types (CL, SL, PL, ML, etc.)
@@ -50,11 +45,12 @@ mysql -u root -p < database/schema.sql
 Edit `config/database.php` with your database credentials:
 
 ```php
-define('DB_HOST', 'localhost');
+define('DB_HOST', '127.0.0.1');
+define('DB_PORT', '3307'); // Your MySQL port
 define('DB_USER', 'root');
-define('DB_PASS', 'your_password');
+define('DB_PASS', ''); // Your MySQL password
 define('DB_NAME', 'employee_leave_management_system');
-define('APP_URL', 'http://localhost/employee_leave_management_system_STRUCTURE');
+define('APP_URL', 'http://localhost');
 ```
 
 ### 3. Web Server Configuration
@@ -98,10 +94,10 @@ chmod -R 755 app/
 
 ### URLs
 
-- **Login Page**: http://localhost/employee_leave_management_system_STRUCTURE/
-- **Employee Dashboard**: http://localhost/employee_leave_management_system_STRUCTURE/employee/dashboard
-- **Admin Dashboard**: http://localhost/employee_leave_management_system_STRUCTURE/admin/dashboard
-- **Leave Requests**: http://localhost/employee_leave_management_system_STRUCTURE/leave/index
+- **Login Page**: http://localhost/auth/login
+- **Employee Dashboard**: http://localhost/employee/dashboard
+- **Admin Dashboard**: http://localhost/admin/dashboard
+- **Leave History**: http://localhost/employee/leave_history
 
 ## Application Structure
 
@@ -132,7 +128,7 @@ chmod -R 755 app/
 2. **Leave balance is deducted (pending)**
    - Days reserved but not deducted from used balance
 
-3. **Manager/Admin reviews**
+3. **Admin reviews**
    - View request details
    - Can add remarks
    - Approve or reject
@@ -154,9 +150,8 @@ Predefined leave types:
 
 ### User Roles
 
-1. **Admin**: Full system access
-2. **Manager**: Can approve subordinate requests
-3. **Employee**: Can apply and view own requests
+1. **Admin**: Full system access - manage users, leave types, approve/reject requests
+2. **Employee**: Can apply for leave and view own requests
 
 ## Security Features
 
