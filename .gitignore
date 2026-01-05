@@ -1,0 +1,40 @@
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+storage/logs/*.log
+!storage/logs/.gitkeep
+
+# Environment files
+.env
+
+# Temporary files
+*.tmp
+*.bak
+
+# Database dumps
+*.sql.gz
+*.sql.zip
+
+# Uploaded files
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Composer
+vendor/
+composer.lock
+
+# Node modules (if used)
+node_modules/
+
+# Cache
+cache/
+tmp/
